@@ -29,10 +29,10 @@ public class TransactionService {
 
         var newTransaction = transactionRepository.save(transaction);
 
-        var walletPayer = walletRepository.findById(transaction.payee()).get();
+        var walletPayer = walletRepository.findById(transaction.payer()).get();
         var walletPayee = walletRepository.findById(transaction.payee()).get();
         walletRepository.save(walletPayer.debit(transaction.value()));
-        walletRepository.save(walletPayer.credit(transaction.value()));
+        walletRepository.save(walletPayee.credit(transaction.value()));
 
         authorizerService.authorize(transaction);
 
@@ -57,7 +57,7 @@ public class TransactionService {
     private boolean transactionIsValid(Transaction transaction, Wallet payer) {
         return payer.type() == WalletType.COMUM.getValue() && 
         payer.balance().compareTo(transaction.value()) >= 0 && 
-        payer.id().equals(transaction.payee());
+        !payer.id().equals(transaction.payee());
     }
 
     public List<Transaction> list() {

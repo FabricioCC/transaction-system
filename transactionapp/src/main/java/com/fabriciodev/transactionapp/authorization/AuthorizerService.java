@@ -11,7 +11,7 @@ public class AuthorizerService {
     private RestClient restClient;
 
     public AuthorizerService(RestClient.Builder builder) {
-        this.restClient = builder.baseUrl("http://authorizerapp:8081/authorize").build();
+        this.restClient = builder.baseUrl("http://authorizerapp:8080/authorize").build();
     }
 
     public void authorize(Transaction transaction) {

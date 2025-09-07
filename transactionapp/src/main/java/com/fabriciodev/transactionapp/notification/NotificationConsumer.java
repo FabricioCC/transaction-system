@@ -12,7 +12,7 @@ public class NotificationConsumer {
     public RestClient restClient;
 
     public NotificationConsumer(RestClient.Builder builder) {
-        this.restClient = builder.baseUrl("http://notificationapp/notify").build();
+        this.restClient = builder.baseUrl("http://notificationapp:8080/notify").build();
     }
 
     @KafkaListener(topics = "transaction-notification", groupId = "transactionapp-backend")
