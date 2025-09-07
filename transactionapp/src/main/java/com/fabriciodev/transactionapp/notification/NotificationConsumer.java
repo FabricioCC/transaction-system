@@ -1,0 +1,27 @@
+package com.fabriciodev.transactionapp.notification;
+
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+import com.fabriciodev.transactionapp.transaction.Transaction;
+
+@Service
+public class NotificationConsumer {
+    
+    public RestClient restClient;
+
+    public NotificationConsumer(RestClient.Builder builder) {
+        this.restClient = builder.baseUrl("http://notificationapp/notify").build();
+    }
+
+    @KafkaListener(topics = "transaction-notification", groupId = "transactionapp-backend")
+    public void receiveNotification(Transaction transaction) {
+
+        var response = restClient.post().retrieve().toEntity(Notification.class);
+
+        if (response.getStatusCode().isError() || !response.getBody().message()) {
+            throw new NotificationException("Error sending notification!");
+        }
+    }
+}
