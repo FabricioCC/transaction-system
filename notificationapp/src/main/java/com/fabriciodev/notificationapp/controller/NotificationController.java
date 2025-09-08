@@ -18,7 +18,7 @@ public class NotificationController {
         System.out.println("Notificação enviada: " + request);
 
         Map<String, Object> response = new HashMap<>();
-        response.put("status", "SENT");
+        response.put("message", "true");
 
         return ResponseEntity.ok(response);
     }
